@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: delos-api
+    runtime: node
+    rootDir: apps/api
+    buildCommand: npm install --workspaces=false
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false

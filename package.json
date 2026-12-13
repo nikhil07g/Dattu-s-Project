@@ -1,0 +1,13 @@
+{
+  "name": "delos",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/web", "apps/api"],
+  "scripts": {
+    "dev": "npm run dev --workspace @delos/web",
+    "dev:api": "npm run dev --workspace @delos/api",
+    "build": "npm run build --workspace @delos/web",
+    "lint": "npm run lint --workspace @delos/web",
+    "start": "npm run start --workspace @delos/web"
+  }
+}
