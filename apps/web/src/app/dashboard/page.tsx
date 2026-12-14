@@ -1,9 +1,18 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ArrowRight, Bell, BriefcaseBusiness, CheckCircle2, CircleDollarSign, Compass, FileText, LayoutDashboard, LogOut, MessageSquare, Plus, Settings, UserRound, Users } from "lucide-react";
 
-export default async function Dashboard(){
+export default function Dashboard(){
+ return <Suspense fallback={<DashboardLoading/>}><DashboardContent/></Suspense>;
+}
+
+function DashboardLoading(){
+ return <main aria-busy="true" className="grid min-h-screen place-items-center bg-[#f8fafc]"><div className="rounded-xl border border-[#eaecf0] bg-white px-6 py-5 text-sm text-[#667085]">Loading your workspace…</div></main>;
+}
+
+async function DashboardContent(){
  let user=null;
  try {const supabase=await createClient();const {data}=await supabase.auth.getUser();user=data.user;if(!user)redirect("/login");}
  catch(e){if(e instanceof Error&&e.message.includes("NEXT_REDIRECT"))throw e;}
